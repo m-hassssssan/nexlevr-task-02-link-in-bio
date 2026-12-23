@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --color-night: #0c0a09;
+  --color-coal: #171412;
+  --color-smoke: #a8a29e;
+  --color-red: #e5322d;
+  --color-red-deep: #a51d18;
+}
+
+html { color-scheme: dark; }
+body {
+  background: var(--color-night);
+  color: #fafaf9;
+  font-family: var(--font-sans);
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.55; }
+  50%      { transform: translate(-50%, 20px) scale(1.15); opacity: 0.8; }
+}
+@keyframes sweep {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to   { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+@keyframes letter-up {
+  from { opacity: 0; transform: translateY(0.6em); }
+  to   { opacity: 1; transform: none; }
+}
+
+.rise { animation: rise-in 0.8s cubic-bezier(.2,.8,.2,1) both; }
+.glow-orb { animation: breathe 9s ease-in-out infinite; }
+.ring-spin { animation: spin 8s linear infinite; }
+.live-dot { animation: blink 1.6s ease-in-out infinite; }
+.wordmark > span { display: inline-block; animation: letter-up 0.6s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Light sweep across a link on hover */
+.link-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.link-card:hover::after,
+.link-card:focus-visible::after { animation: sweep 0.9s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
